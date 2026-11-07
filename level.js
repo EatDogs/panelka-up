@@ -1,0 +1,80 @@
+// Level data. Units: metres, three.js Y-up, the course runs toward -Z.
+// slab: p = centre of the TOP face, s = [w, h, d]; prop: p = base point; yaw in radians.
+export const LEVEL = [
+  // ── 1. Двор ─────────────────────────────────────────────
+  { t: 'section', name: 'Двор', z: 10 },
+  { t: 'slab', p: [0, 0, 0], s: [18, 1, 20], mat: 'asphalt' },
+  { t: 'checkpoint', p: [0, 0, 6], name: 'Двор' },
+  { t: 'prop', n: 'bench', p: [-5, 0, 4], yaw: Math.PI / 2 },
+  { t: 'prop', n: 'urn', p: [-5, 0, 1.9] },
+  { t: 'prop', n: 'bench', p: [-5, 0, -1], yaw: Math.PI / 2 },
+  { t: 'prop', n: 'lamppost', p: [7.5, 0, 3], yaw: -Math.PI / 2, col: 'pole' },
+  { t: 'prop', n: 'lamppost', p: [-7.5, 0, -6], yaw: Math.PI / 2, col: 'pole' },
+  { t: 'prop', n: 'car', p: [4, 0, -3] },
+  { t: 'prop', n: 'kiosk', p: [4, 0, -8.0], yaw: Math.PI },
+  { t: 'prop', n: 'tv', p: [-2, 0, -7], yaw: 0.4 },
+
+  // ── 2. Гаражи ───────────────────────────────────────────
+  { t: 'section', name: 'Гаражи', z: -11 },
+  { t: 'prop', n: 'garage', p: [4, 0, -14.5] },
+  { t: 'checkpoint', p: [4, 2.55, -13], name: 'Гаражи' },
+  { t: 'prop', n: 'garage', p: [4, 0.8, -21.8] },
+  { t: 'prop', n: 'garage', p: [-0.5, 1.6, -27.5] },
+  { t: 'prop', n: 'car', p: [-0.5, 4.15, -29.3], yaw: 0.12 },
+  { t: 'prop', n: 'garage', p: [-0.5, 3.4, -35.4] },
+  { t: 'prop', n: 'urn', p: [0.6, 5.95, -37.0] },
+
+  // ── 3. Теплотрасса ──────────────────────────────────────
+  { t: 'section', name: 'Теплотрасса', z: -40 },
+  { t: 'prop', n: 'pipes', p: [-0.5, 5.0, -45] },
+  { t: 'checkpoint', p: [-0.5, 6.18, -42.5], name: 'Теплотрасса' },
+  { t: 'prop', n: 'pipes', p: [1.5, 5.5, -55] },
+  { t: 'prop', n: 'pipes', p: [-1.0, 6.2, -64] },
+  { t: 'prop', n: 'radiator', p: [3.5, 5.2, -50], yaw: 0.6, col: 'none' },
+  { t: 'prop', n: 'radiator', p: [-4, 6.4, -60], yaw: -0.4, col: 'none' },
+
+  // ── 4. Детская площадка ─────────────────────────────────
+  { t: 'section', name: 'Детская площадка', z: -69 },
+  { t: 'slab', p: [0, 7.5, -76], s: [10, 0.5, 14], mat: 'plate' },
+  { t: 'checkpoint', p: [0, 7.5, -71], name: 'Детская площадка' },
+  { t: 'prop', n: 'swing', p: [-2.8, 7.5, -74], yaw: Math.PI / 2, col: 'none' },
+  { t: 'prop', n: 'slide', p: [2.8, 7.5, -77.5], col: 'deck' },
+  { t: 'prop', n: 'pullup', p: [-1.5, 7.5, -80.5], col: 'pole2' },
+  { t: 'prop', n: 'bench', p: [3.5, 7.5, -71.5], yaw: -Math.PI / 2 },
+  { t: 'slab', p: [0, 8.4, -84.8], s: [1.8, 0.3, 1.8], mat: 'plate' },
+  { t: 'prop', n: 'tv', p: [0.4, 8.4, -85.2], yaw: 0.5, col: 'none' },
+  { t: 'slab', p: [1.3, 8.9, -87.7], s: [1.7, 0.3, 1.7], mat: 'plate' },
+  { t: 'prop', n: 'fridge', p: [1.75, 8.9, -88.15], yaw: 0.3 },
+  { t: 'slab', p: [0.5, 9.35, -90.9], s: [1.7, 0.3, 1.7], mat: 'plate' },
+  { t: 'prop', n: 'fridge', p: [0.05, 9.35, -91.35], yaw: -0.4 },
+  { t: 'slab', p: [-1.8, 9.6, -93.6], s: [3, 0.3, 2], mat: 'plate' },
+
+  // ── 5. Панелька ─────────────────────────────────────────
+  { t: 'section', name: 'Панелька', z: -95.5 },
+  { t: 'building', x0: -18, x1: -6, z0: -95.5, z1: -131, y0: -40, y1: 14, floors: 18 },
+  { t: 'balcony', p: [-6, 9.8, -97.5] },
+  { t: 'checkpoint', p: [-5.4, 9.8, -97.5], name: 'Панелька' },
+  { t: 'balcony', p: [-6, 10.6, -101.5] },
+  { t: 'balcony', p: [-6, 11.4, -105.5] },
+  { t: 'balcony', p: [-6, 12.2, -109.5] },
+  { t: 'balcony', p: [-6, 13.0, -113.5] },
+  { t: 'prop', n: 'pipes', p: [-12, 14, -120], col: 'bbox' },
+  { t: 'prop', n: 'tv', p: [-9, 14, -126], yaw: 1.0 },
+  { t: 'antenna', p: [-15, 14, -105] },
+  { t: 'antenna', p: [-10, 14, -128] },
+
+  // ── 6. Хлам в небе ──────────────────────────────────────
+  { t: 'section', name: 'Хлам в небе', z: -131 },
+  { t: 'carpet', p: [-9, 14.6, -134], s: [2.6, 0.08, 3], yaw: 0.15 },
+  { t: 'checkpoint', p: [-10, 14, -129.5], name: 'Хлам в небе' },
+  { t: 'carpet', p: [-6.5, 15.4, -138.5], s: [2.6, 0.08, 3], yaw: -0.2, pal: 1 },
+  { t: 'prop', n: 'car', p: [-9, 15.0, -143.5], yaw: 0.35 },
+  { t: 'prop', n: 'kiosk', p: [-8, 14.6, -149], yaw: Math.PI },
+  { t: 'carpet', p: [-8, 18.2, -153.5], s: [2.6, 0.08, 3], yaw: 0.3, pal: 2 },
+  { t: 'carpet', p: [-5.5, 18.9, -157.5], s: [2.6, 0.08, 3], yaw: -0.1 },
+  { t: 'prop', n: 'garage', p: [-5.5, 17.0, -163] },
+  { t: 'finish', p: [-5.5, 19.55, -164] },
+  { t: 'prop', n: 'fridge', p: [-1, 13.5, -146], yaw: 0.7, col: 'none' },
+  { t: 'prop', n: 'radiator', p: [-12, 16.5, -152], yaw: 1.2, col: 'none' },
+  { t: 'prop', n: 'tv', p: [-2.5, 17.5, -156], yaw: -0.8, col: 'none' },
+];

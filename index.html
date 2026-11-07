@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Панелька Up</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#fff}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  #sec{top:18px;left:22px;font-size:22px;font-weight:700;letter-spacing:.5px}
+  #time{top:16px;right:22px;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+  #falls{top:52px;right:22px;font-size:15px;opacity:.85}
+  #hint{bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.8;white-space:nowrap}
+  #msg{top:22%;left:50%;transform:translateX(-50%);font-size:26px;font-weight:700;opacity:0;transition:opacity .3s}
+  .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,14,20,.72);text-align:center}
+  .screen h1{font-size:54px;margin:0 0 6px;letter-spacing:1px}
+  .screen p{margin:6px;opacity:.9}
+  .btn{margin-top:22px;padding:14px 34px;font-size:20px;font-weight:700;background:#c8241f;border-radius:10px;cursor:pointer}
+  #loading{display:flex}
+  #barw{width:320px;height:8px;background:#333;border-radius:4px;margin-top:16px;overflow:hidden}
+  #bar{height:100%;width:0;background:#c8241f;transition:width .2s}
+  .small{font-size:12px;opacity:.55;margin-top:26px}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="sec" class="hud"></div><div id="time" class="hud">0:00.0</div><div id="falls" class="hud"></div>
+<div id="msg" class="hud"></div>
+<div id="hint" class="hud">WASD — бег · Shift — шаг · Пробел — прыжок · мышь — камера · колесо — зум · R — на чекпоинт · Esc — курсор</div>
+<div id="loading" class="screen"><h1>Панелька Up</h1><p>Загрузка…</p><div id="barw"><div id="bar"></div></div></div>
+<div id="start" class="screen"><h1>Панелька Up</h1><p>Доберись до флага по гаражам, теплотрассе и балконам.</p><p id="bestStart"></p>
+  <div class="btn">Играть</div>
+  <div class="small">Персонаж: Meshy AI (CC BY 4.0) · анимации: Meshy · предметы: sand3d</div></div>
+<div id="end" class="screen"><h1>Финиш!</h1><p>Время: <b id="endTime"></b></p><p>Рекорд: <b id="endBest"></b></p><p>Падений: <b id="endFalls"></b></p>
+  <div id="again" class="btn">Ещё раз</div></div>
+<script type="module" src="./game.js"></script>
+</body></html>
