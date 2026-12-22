@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Панелька Up</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  @font-face{font-family:sys;src:local("Arial")}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d0f12;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff;user-select:none}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.7);z-index:2}
+  #zone{top:16px;left:20px}
+  #zone b{display:block;font-size:22px;letter-spacing:.5px}
+  #dots{display:flex;gap:5px;margin-top:7px}
+  #dots i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+  #dots i.on{background:#ffcf5a}
+  #stats{top:14px;right:20px;text-align:right}
+  #time{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  #stats div{font-size:15px;opacity:.9;margin-top:2px}
+  #toast{top:20%;left:50%;transform:translateX(-50%);font-size:24px;font-weight:700;opacity:0;transition:opacity .3s;white-space:nowrap}
+  #title{top:34%;left:50%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .6s}
+  #title small{display:block;font-size:15px;letter-spacing:6px;opacity:.85}
+  #title b{display:block;font-size:64px;font-weight:900;letter-spacing:2px}
+  #hint{bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.85;white-space:nowrap;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:8px}
+  #lockHint{top:58%;left:50%;transform:translateX(-50%);font-size:16px;background:rgba(0,0,0,.45);padding:8px 14px;border-radius:8px;display:none}
+  #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .25s}
+  .screen{position:fixed;inset:0;display:none;z-index:4;flex-direction:column;justify-content:center}
+  .screen.dim{background:rgba(8,10,14,.72);align-items:center;text-align:center}
+  #menu{background:linear-gradient(90deg,rgba(8,10,14,.86) 0%,rgba(8,10,14,.55) 38%,rgba(8,10,14,0) 60%);padding-left:7vw}
+  #menu h1,#end h1,#pause h1{font-size:68px;margin:0;font-weight:900;letter-spacing:1px;line-height:1}
+  #menu h1 span{color:#e0281c}
+  .sub{opacity:.85;margin:10px 0 26px;font-size:17px;max-width:440px;line-height:1.4}
+  .btn{display:inline-block;margin:6px 0;padding:13px 30px;font-size:19px;font-weight:700;background:#c8241f;border-radius:10px;cursor:pointer;min-width:250px;text-align:center;box-shadow:0 4px 0 #7a1210;transition:transform .08s}
+  .btn:hover{transform:translateY(-2px);background:#dc2c26}
+  .btn.alt{background:rgba(255,255,255,.12);box-shadow:none;font-size:16px;padding:10px 24px}
+  .btns{display:flex;flex-direction:column;align-items:flex-start}
+  .dim .btns{align-items:center}
+  .keys{margin-top:26px;font-size:14px;opacity:.8;line-height:1.8}
+  .keys kbd{display:inline-block;min-width:16px;padding:1px 7px;border:1px solid rgba(255,255,255,.5);border-bottom-width:3px;border-radius:5px;font-family:inherit;font-size:12px;margin-right:3px;text-align:center}
+  #loading{display:flex;background:#0d0f12;align-items:center;text-align:center}
+  #barw{width:340px;height:8px;background:#2a2d33;border-radius:4px;margin-top:18px;overflow:hidden}
+  #bar{height:100%;width:0;background:#c8241f;transition:width .2s}
+  .small{font-size:12px;opacity:.55;margin-top:22px;max-width:520px;line-height:1.5}
+  table.res{margin:18px auto;font-size:20px;border-collapse:collapse}
+  table.res td{padding:5px 16px;text-align:left} table.res td+td{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+  #newrec{color:#ffcf5a;font-weight:800;font-size:22px;height:28px}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="zone" class="hud"><b id="zoneName"></b><div id="dots"></div></div>
+<div id="stats" class="hud"><div id="time">0:00.0</div><div id="falls"></div><div id="coins"></div></div>
+<div id="toast" class="hud"></div>
+<div id="title" class="hud"><small id="titleNo"></small><b id="titleName"></b></div>
+<div id="hint" class="hud">WASD — бег · Shift — шагом · Пробел — прыжок (держи — выше) · мышь — камера · колесо — зум · R — на чекпоинт · M — музыка · Esc — пауза</div>
+<div id="lockHint" class="hud">Кликни по экрану, чтобы управлять камерой</div>
+<div id="fade"></div>
+
+<div id="loading" class="screen"><h1 style="font-size:54px;margin:0">ПАНЕЛЬКА UP</h1><p id="loadTxt">Загрузка героя…</p><div id="barw"><div id="bar"></div></div></div>
+
+<div id="menu" class="screen">
+  <h1>ПАНЕЛЬКА<br><span>UP</span></h1>
+  <div class="sub">Выйди из подъезда и доберись до самой высокой крыши района: гаражи, теплотрасса, стройка, балконы — и на лозунг «МИРУ — МИР».</div>
+  <div class="btns">
+    <div id="bContinue" class="btn" style="display:none">Продолжить</div>
+    <div id="bNew" class="btn">Новая игра</div>
+    <div id="bQuality" class="btn alt">Графика: высокая</div>
+    <div id="bMusic" class="btn alt">Музыка: вкл</div>
+  </div>
+  <div id="records" class="keys"></div>
+  <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> бег &nbsp; <kbd>Shift</kbd> шагом &nbsp; <kbd>Пробел</kbd> прыжок<br>мышь — камера, колесо — зум &nbsp; <kbd>R</kbd> на чекпоинт &nbsp; <kbd>Esc</kbd> пауза &nbsp; <kbd>M</kbd> музыка</div>
+  <div class="small">Герой: 3D-модель по рендеру Вани (Meshy, риг и анимации Meshy). Предметы двора: sand3d. Всё остальное — процедурно в коде, звук и музыка — Web Audio. three.js r170 (MIT).</div>
+</div>
+
+<div id="pause" class="screen dim"><h1>Пауза</h1><div class="sub" id="pauseInfo"></div>
+  <div class="btns"><div id="bResume" class="btn">Продолжить</div><div id="bCp" class="btn alt">На чекпоинт (R)</div><div id="bMenu" class="btn alt">В меню</div></div></div>
+
+<div id="end" class="screen dim"><h1>Ты на крыше!</h1><div id="newrec"></div>
+  <table class="res"><tr><td>Время</td><td id="eTime"></td></tr><tr><td>Рекорд</td><td id="eBest"></td></tr><tr><td>Падений</td><td id="eFalls"></td></tr><tr><td>Кассеты</td><td id="eCoins"></td></tr></table>
+  <div class="btns"><div id="bAgain" class="btn">Ещё раз</div><div id="bEndMenu" class="btn alt">В меню</div></div></div>
+
+<script type="module" src="./js/main.js"></script>
+</body></html>
